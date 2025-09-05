@@ -2,65 +2,99 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Glitch Fashion</title>
+  <title>Portfolio Vue 3</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/vue-i18n@9/dist/vue-i18n.global.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-black text-white font-sans">
-  <!-- Container -->
-  <div class="max-w-7xl mx-auto p-6">
-    
-    <!-- Header -->
-    <header class="flex justify-between items-center mb-6">
-      <div class="text-2xl font-bold">GLITCH</div>
-      <div class="flex items-center gap-4">
-        <button class="p-2 rounded-full bg-white text-black">
-          🔍
-        </button>
-        <button class="p-2 rounded-full bg-white text-black">
-          🛒
-        </button>
-        <button class="px-4 py-2 rounded-full bg-white text-black font-semibold">
-          Contact
+<body class="bg-white text-gray-900 transition-colors" :class="{ 'dark': isDark }">
+  <div id="app">
+    <!-- Navbar -->
+    <nav class="flex justify-between items-center p-4 shadow bg-white dark:bg-gray-800 sticky top-0">
+      <div class="font-bold text-xl">Portfolio</div>
+      <ul class="flex gap-6">
+        <li>{{ t('nav.about') }}</li>
+        <li>{{ t('nav.projects') }}</li>
+        <li>{{ t('nav.skills') }}</li>
+        <li>{{ t('nav.contacts') }}</li>
+      </ul>
+      <div class="flex gap-2">
+        <select v-model="locale" class="border rounded px-2 py-1">
+          <option value="kz">KZ</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+        </select>
+        <button @click="isDark = !isDark" 
+                class="px-3 py-1 rounded bg-gray-200 dark:bg-gray-700">
+          {{ isDark ? '☀️' : '🌙' }}
         </button>
       </div>
-    </header>
+    </nav>
 
-    <!-- Main -->
-    <main class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
-      
-      <!-- Left Text -->
-      <div class="lg:col-span-1">
-        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
-          FUTURE <br>
-          FASHION. <br>
-          REDEFINED.
-        </h1>
-        <button class="px-6 py-3 rounded-full bg-white text-black font-semibold text-lg">
-          SHOP NOW
-        </button>
-      </div>
-
-      <!-- Center Image -->
-      <div class="lg:col-span-2 relative">
-        <img src="https://i.ibb.co/9n1VfLt/cyberpunk.png" alt="Cyberpunk model" class="rounded-2xl shadow-lg mx-auto" />
-        
-        <!-- Labels -->
-        <div class="absolute top-10 left-5 text-sm">NEUROVIBE MK-1 <br> <span class="font-bold">$230</span></div>
-        <div class="absolute top-1/3 right-5 text-sm">VOIDBLADE <br> <span class="font-bold">$120</span></div>
-        <div class="absolute bottom-1/4 right-10 text-sm">SHADOW CIRCUIT JACKET <br> <span class="font-bold">$450</span></div>
-      </div>
-    </main>
-
-    <!-- Bottom product -->
-    <section class="mt-10 flex items-center gap-4 bg-gray-900 rounded-2xl p-4 max-w-sm">
-      <img src="https://i.ibb.co/dK5r6pn/red-suit.png" alt="Crimson Phantom" class="w-20 h-20 rounded-lg object-cover" />
-      <div>
-        <h3 class="text-lg font-semibold">CRIMSON PHANTOM</h3>
-        <p class="text-sm font-bold">$450</p>
-      </div>
+    <!-- Hero -->
+    <section class="text-center py-16 bg-gray-50 dark:bg-gray-900">
+      <img src="assets/author.jpg" alt="Author" 
+           class="mx-auto w-40 h-40 rounded-full shadow-lg mb-6">
+      <h1 class="text-3xl font-bold">
+        {{ t('hero.greeting') }} <span class="text-blue-600">Your Name</span>
+      </h1>
+      <p class="text-lg text-gray-600 dark:text-gray-300">
+        {{ t('hero.profession') }}
+      </p>
+      <a href="cv.pdf" 
+         class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700">
+        Download CV
+      </a>
     </section>
 
+    <!-- About -->
+    <section class="py-12 px-6">
+      <h2 class="text-2xl font-bold mb-4">{{ t('about.title') }}</h2>
+      <p class="text-gray-700 dark:text-gray-300">{{ t('about.text') }}</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 bg-gray-100 dark:bg-gray-800 mt-8">
+      <p>&copy; 2025 Your Name. All rights reserved.</p>
+    </footer>
   </div>
+
+  <script>
+    const messages = {
+      en: {
+        nav: { about: "About", projects: "Projects", skills: "Skills", contacts: "Contacts" },
+        hero: { greeting: "Hi, I’m", profession: "Frontend Developer" },
+        about: { title: "About Me", text: "I am a frontend developer with experience in Vue, Nuxt and modern web technologies." }
+      },
+      ru: {
+        nav: { about: "Обо мне", projects: "Проекты", skills: "Навыки", contacts: "Контакты" },
+        hero: { greeting: "Привет, я", profession: "Фронтенд-разработчик" },
+        about: { title: "Обо мне", text: "Я фронтенд-разработчик с опытом работы во Vue, Nuxt и современных веб-технологиях." }
+      },
+      kz: {
+        nav: { about: "Мен туралы", projects: "Жобалар", skills: "Дағдылар", contacts: "Байланыс" },
+        hero: { greeting: "Сәлем, мен", profession: "Фронтенд әзірлеуші" },
+        about: { title: "Мен туралы", text: "Мен Vue, Nuxt және заманауи веб-технологияларымен жұмыс істейтін фронтенд әзірлеушімін." }
+      }
+    };
+
+    const i18n = VueI18n.createI18n({
+      legacy: false,
+      locale: "ru",
+      fallbackLocale: "en",
+      messages
+    });
+
+    const app = Vue.createApp({
+      setup() {
+        const { t, locale } = VueI18n.useI18n();
+        const isDark = Vue.ref(false);
+        return { t, locale, isDark };
+      }
+    });
+
+    app.use(i18n);
+    app.mount("#app");
+  </script>
 </body>
 </html>
